@@ -168,6 +168,12 @@ h2 em{font-style:normal;color:var(--muted)}
 .v-margin .doc i.h{background:color-mix(in srgb,var(--a3) 50%,transparent);width:70%}
 .v-margin .fb div{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;gap:7px;margin:4px 0}
 .v-margin .fb b{color:var(--ok);font-weight:500}.v-margin .fb b.x{color:var(--a3)}
+/* map visual: then and now */
+.v-map{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1 0 230px;height:auto;margin-top:18px}
+.v-map figure{position:relative;margin:0;overflow:hidden}
+.v-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .v-map img{transform:scale(1.04)}
+.v-map figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:8px;background:rgba(7,8,12,.72);color:#fff}
 /* reel visual */
 .v-reel{display:flex;gap:8px;align-items:center;justify-content:center}
 .v-reel span{width:44px;height:78px;border-radius:9px;background:var(--grad);opacity:.8;animation:bob 2.4s ease-in-out infinite}
@@ -404,7 +410,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
         </article>
 
-        <article class="card proj w2 rv">
+        <article class="card proj w4 rv">
+          <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
+          <div class="vis v-map">
+            <figure><img src="cumilla-1658.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 1658: a few houses around the Dharmasagar pond"><figcaption>1658</figcaption></figure>
+            <figure><img src="cumilla-2026.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 2026: a dense city along the Gomti river"><figcaption>2026</figcaption></figure>
+          </div>
+          <h3>Cumilla: 1,400 years in 3D</h3>
+          <p>An interactive 3D map that shows Cumilla, Bangladesh growing from forested hills in the 7th century to a city of nearly half a million people. Play the timelapse, jump to any year on the timeline, and drag to look around.</p>
+          <div class="stack"><span>Three.js</span><span>WebGL</span><span>JavaScript</span><span>Data storytelling</span></div>
+          <div class="more-row">
+            <a href="https://jahidul68.github.io/3d-interactive-map/" target="_blank" rel="noopener" class="more">Explore the map
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a href="https://github.com/jahidul68/3d-interactive-map" target="_blank" rel="noopener" class="more">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card proj w2 rv d1">
           <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
           <h3>Bideshjatra</h3>
           <p>A free Bangla and English website, live at <a href="https://dalalnaki.com" target="_blank" rel="noopener" class="inl">dalalnaki.com</a>, that helps Bangladeshi families check a foreign-job or study-abroad offer before paying anyone. Check if a recruiting agency is licensed, see the official government-set migration cost for each country, and learn the warning signs of a broker scam. A study-abroad section and nightly news on migration fraud round it out.</p>
@@ -417,14 +440,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
         </article>
 
-        <article class="card proj w2 rv d1">
+        <article class="card proj w3 rv">
           <div class="proj-top"><span class="badge">Industry project · DSV</span><span class="when">2026</span></div>
           <h3>Real-time agency for supply chains</h3>
           <p>Innovation project with DSV as industrial partner. We explored how global supply chains could act in real time while proving every decision still keeps the promise to the customer — using desk research, surveys on customer trust and trade-offs, and interviews with handlers and managers.</p>
           <div class="stack"><span>Innovation</span><span>User research</span><span>Interviews</span><span>Surveys</span></div>
         </article>
 
-        <article class="card proj w2 rv d2">
+        <article class="card proj w3 rv d1">
           <div class="proj-top"><span class="badge">BSc thesis · AIUB</span><span class="when">NLP</span></div>
           <h3>Bengali article recommender</h3>
           <p>A recommendation system for Bengali articles based on topic similarity, using Latent Dirichlet Allocation to model what each article is about and suggest related reading.</p>
