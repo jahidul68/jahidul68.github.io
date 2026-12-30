@@ -176,6 +176,7 @@ h2 em{font-style:normal;color:var(--muted)}
 .v-map figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:8px;background:rgba(7,8,12,.72);color:#fff}
 /* ML visual: nearest neighbours */
 .proj.w6{grid-column:span 6}
+@media (min-width:961px){.proj.w6 .v-map{flex-basis:360px}}
 .p-ml{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
 .p-ml .txt{display:flex;flex-direction:column}
 .v-knn{display:block;width:100%;height:auto;align-self:center;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--a1) 10%,transparent);touch-action:pan-y}
@@ -399,25 +400,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
 
       <div class="bento">
-        <article class="card proj w4 rv">
-          <div class="proj-top"><span class="badge">Research prototype</span><span class="when">2026</span></div>
-          <div class="vis v-margin" aria-hidden="true">
-            <div class="doc"><i></i><i class="h"></i><i style="width:85%"></i><i style="width:60%"></i></div>
-            <div class="fb"><div><b>✓</b> AI use declared</div><div><b>✓</b> responsibility stated</div><div><b class="x">!</b> documentation missing</div></div>
-          </div>
-          <h3>Margin</h3>
-          <p>A feedback copilot for thesis students. Paste your methodology and GenAI declaration, and get feedback grounded in DTU's rules on AI use — what's declared, what's missing, and what to fix. Built as a working demo of the thesis-student feedback scenario.</p>
-          <div class="stack"><span>GenAI</span><span>Prompt design</span><span>HTML / JS</span><span>Copilot Studio</span></div>
-        </article>
-
-        <article class="card proj w2 rv d1">
+        <article class="card proj w6 rv">
           <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
-          <div class="vis v-reel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <h3>PromptReel</h3>
-          <p>A web app that turns a text prompt into a short, cute animated video.</p>
-          <div class="stack"><span>Remotion</span><span>React</span><span>Netlify</span></div>
-          <a href="https://jade-semolina-0fd7e1.netlify.app/" target="_blank" rel="noopener" class="more">Try it live
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <div class="vis v-map">
+            <figure><img src="cumilla-1658.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 1658: a few houses among paddy fields around the Dharmasagar pond"><figcaption>1658</figcaption></figure>
+            <figure><img src="cumilla-2026.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 2026: a dense city lit up at night along the Gomti river"><figcaption>2026</figcaption></figure>
+          </div>
+          <h3>Cumilla: 1,400 years in 3D</h3>
+          <p>An interactive 3D map that shows Cumilla, Bangladesh growing from forested hills in the 7th century to a city of nearly half a million people. Play the timelapse, jump to any year on the timeline, and drag to look around.</p>
+          <div class="stack"><span>Three.js</span><span>WebGL</span><span>JavaScript</span><span>Data storytelling</span></div>
+          <div class="more-row">
+            <a href="https://jahidul68.github.io/3d-interactive-map/" target="_blank" rel="noopener" class="more">Explore the map
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a href="https://github.com/jahidul68/3d-interactive-map" target="_blank" rel="noopener" class="more">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
         </article>
 
         <article class="card proj w6 p-ml rv">
@@ -436,24 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <svg class="v-knn" id="knn" viewBox="0 0 480 300" aria-hidden="true"></svg>
         </article>
 
-        <article class="card proj w4 rv">
-          <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
-          <div class="vis v-map">
-            <figure><img src="cumilla-1658.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 1658: a few houses among paddy fields around the Dharmasagar pond"><figcaption>1658</figcaption></figure>
-            <figure><img src="cumilla-2026.jpg" width="760" height="560" loading="lazy" alt="3D view of Cumilla in 2026: a dense city lit up at night along the Gomti river"><figcaption>2026</figcaption></figure>
-          </div>
-          <h3>Cumilla: 1,400 years in 3D</h3>
-          <p>An interactive 3D map that shows Cumilla, Bangladesh growing from forested hills in the 7th century to a city of nearly half a million people. Play the timelapse, jump to any year on the timeline, and drag to look around.</p>
-          <div class="stack"><span>Three.js</span><span>WebGL</span><span>JavaScript</span><span>Data storytelling</span></div>
-          <div class="more-row">
-            <a href="https://jahidul68.github.io/3d-interactive-map/" target="_blank" rel="noopener" class="more">Explore the map
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-            <a href="https://github.com/jahidul68/3d-interactive-map" target="_blank" rel="noopener" class="more">GitHub
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card proj w2 rv d1">
+        <article class="card proj w3 rv">
           <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
           <h3>Bideshjatra</h3>
           <p>A free Bangla and English website, live at <a href="https://dalalnaki.com" target="_blank" rel="noopener" class="inl">dalalnaki.com</a>, that helps Bangladeshi families check a foreign-job or study-abroad offer before paying anyone. Check if a recruiting agency is licensed, see the official government-set migration cost for each country, and learn the warning signs of a broker scam. A study-abroad section and nightly news on migration fraud round it out.</p>
@@ -466,14 +446,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
         </article>
 
-        <article class="card proj w3 rv">
+        <article class="card proj w3 rv d1">
+          <div class="proj-top"><span class="badge">Research prototype</span><span class="when">2026</span></div>
+          <div class="vis v-margin" aria-hidden="true">
+            <div class="doc"><i></i><i class="h"></i><i style="width:85%"></i><i style="width:60%"></i></div>
+            <div class="fb"><div><b>✓</b> AI use declared</div><div><b>✓</b> responsibility stated</div><div><b class="x">!</b> documentation missing</div></div>
+          </div>
+          <h3>Margin</h3>
+          <p>A feedback copilot for thesis students. Paste your methodology and GenAI declaration, and get feedback grounded in DTU's rules on AI use — what's declared, what's missing, and what to fix. Built as a working demo of the thesis-student feedback scenario.</p>
+          <div class="stack"><span>GenAI</span><span>Prompt design</span><span>HTML / JS</span><span>Copilot Studio</span></div>
+        </article>
+
+        <article class="card proj w2 rv">
+          <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
+          <div class="vis v-reel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <h3>PromptReel</h3>
+          <p>A web app that turns a text prompt into a short, cute animated video.</p>
+          <div class="stack"><span>Remotion</span><span>React</span><span>Netlify</span></div>
+          <a href="https://jade-semolina-0fd7e1.netlify.app/" target="_blank" rel="noopener" class="more">Try it live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </article>
+
+        <article class="card proj w2 rv d1">
           <div class="proj-top"><span class="badge">Industry project · DSV</span><span class="when">2026</span></div>
           <h3>Real-time agency for supply chains</h3>
           <p>Innovation project with DSV as industrial partner. We explored how global supply chains could act in real time while proving every decision still keeps the promise to the customer — using desk research, surveys on customer trust and trade-offs, and interviews with handlers and managers.</p>
           <div class="stack"><span>Innovation</span><span>User research</span><span>Interviews</span><span>Surveys</span></div>
         </article>
 
-        <article class="card proj w3 rv d1">
+        <article class="card proj w2 rv d2">
           <div class="proj-top"><span class="badge">BSc thesis · AIUB</span><span class="when">NLP</span></div>
           <h3>Bengali article recommender</h3>
           <p>A recommendation system for Bengali articles based on topic similarity, using Latent Dirichlet Allocation to model what each article is about and suggest related reading.</p>
