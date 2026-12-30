@@ -174,6 +174,15 @@ h2 em{font-style:normal;color:var(--muted)}
 .v-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .proj:hover .v-map img{transform:scale(1.04)}
 .v-map figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:8px;background:rgba(7,8,12,.72);color:#fff}
+/* ML visual: nearest neighbours */
+.proj.w6{grid-column:span 6}
+.p-ml{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+.p-ml .txt{display:flex;flex-direction:column}
+.v-knn{display:block;width:100%;height:auto;align-self:center;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--a1) 10%,transparent);touch-action:pan-y}
+.v-knn path{fill:color-mix(in srgb,var(--a3) 24%,var(--bg2))}
+.v-knn .a{fill:var(--a1)}.v-knn .b{fill:var(--a3)}
+.v-knn line{stroke:var(--text);stroke-width:1.5;opacity:.6}
+.v-knn .q{fill:var(--bg);stroke-width:4}
 /* reel visual */
 .v-reel{display:flex;gap:8px;align-items:center;justify-content:center}
 .v-reel span{width:44px;height:78px;border-radius:9px;background:var(--grad);opacity:.8;animation:bob 2.4s ease-in-out infinite}
@@ -245,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .chip-float.c1{left:-8px}.chip-float.c2{right:-8px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .bento{grid-template-columns:1fr}
-  .proj.w4,.proj.w2,.proj.w3{grid-column:auto}
+  .proj.w6,.proj.w4,.proj.w2,.proj.w3{grid-column:auto}
   .skills{grid-template-columns:1fr}
   .flow{grid-template-columns:repeat(2,1fr)}
 }
@@ -257,6 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .cta{display:none}
   section{padding:80px 0}
   .card{padding:22px}
+  .p-ml{grid-template-columns:minmax(0,1fr);gap:24px}
   .research .main{padding:24px}
   .glow{display:none}
 }
@@ -408,6 +418,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="stack"><span>Remotion</span><span>React</span><span>Netlify</span></div>
           <a href="https://jade-semolina-0fd7e1.netlify.app/" target="_blank" rel="noopener" class="more">Try it live
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </article>
+
+        <article class="card proj w6 p-ml rv">
+          <div class="txt">
+            <div class="proj-top"><span class="badge live">Live</span><span class="when">2026</span></div>
+            <h3>ML, from 0 to boss</h3>
+            <p>A free website for learning machine learning from the very start. 31 lessons go from basic maths to autoencoders, each with a video, drawings you can move, worked examples and questions with a twist. Finish with a 27-question boss round. It saves your progress, and the lessons were written with help from AI.</p>
+            <div class="stack"><span>Machine learning</span><span>Education</span><span>JavaScript</span><span>Interactive visuals</span></div>
+            <div class="more-row">
+              <a href="https://jahidul68.github.io/mltopics/" target="_blank" rel="noopener" class="more">Start learning
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <a href="https://github.com/jahidul68/mltopics" target="_blank" rel="noopener" class="more">GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+          <svg class="v-knn" id="knn" viewBox="0 0 480 300" aria-hidden="true"></svg>
         </article>
 
         <article class="card proj w4 rv">
@@ -622,6 +648,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
     p.addEventListener('pointerleave',()=>p.style.transform='');
   }
+
+  // ML card: the moving point takes the colour of its 3 nearest neighbours
+  const knn=document.getElementById('knn');
+  const dots=[[52,70],[98,128],[120,52],[168,96],[190,40],[208,150],[66,190],[140,176],[262,70],[252,122]].map(d=>[...d,'a'])
+    .concat([[420,236],[372,180],[330,250],[436,150],[290,206],[398,96],[232,232],[346,130],[168,262],[300,160]].map(d=>[...d,'b']));
+  const near=(x,y)=>dots.map(d=>[(d[0]-x)**2+(d[1]-y)**2,d]).sort((m,n)=>m[0]-n[0]).slice(0,3).map(m=>m[1]);
+  const isB=n=>n.filter(d=>d[2]==='b').length>1;
+  let area='';
+  for(let y=0;y<300;y+=4)for(let x=0;x<480;x+=4)if(isB(near(x+2,y+2)))area+=`M${x} ${y}h4.2v4.2h-4.2z`;
+  knn.innerHTML=`<path d="${area}"/><line/><line/><line/>`+dots.map(d=>`<circle class="${d[2]}" cx="${d[0]}" cy="${d[1]}" r="6"/>`).join('')+'<circle class="q" r="9"/>';
+  const kl=knn.querySelectorAll('line'),kq=knn.querySelector('.q');
+  function place(x,y){
+    const n=near(x,y);kq.setAttribute('cx',x);kq.setAttribute('cy',y);kq.style.stroke=isB(n)?'var(--a3)':'var(--a1)';
+    n.forEach((d,i)=>{kl[i].setAttribute('x1',x);kl[i].setAttribute('y1',y);kl[i].setAttribute('x2',d[0]);kl[i].setAttribute('y2',d[1])});
+  }
+  let held=false;
+  knn.addEventListener('pointermove',e=>{const r=knn.getBoundingClientRect();held=true;place((e.clientX-r.left)/r.width*480,(e.clientY-r.top)/r.height*300)});
+  knn.addEventListener('pointerleave',()=>held=false);
+  place(246,150);
+  if(!reduce)(function drift(t){if(!held)place(246+130*Math.sin(t/2600),150+80*Math.sin(t/1900));requestAnimationFrame(drift)})(0);
 
   // copy email
   const mail=document.getElementById('mail'),cp=document.getElementById('cp');
